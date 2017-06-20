@@ -1,3 +1,18 @@
+REST resources are a grails idiom whereby domain classes can be exposed directly as url endpoints with a default set of actions. In order to expose a domain class as a grails resource the @Resource annotation from grails.rest.Resource is used:: for example
+
+    package web.toolkit.starter
+
+    import grails.rest.*
+
+    @Resource(uri='/widget')
+    class Widget {
+
+      String widgetName
+
+     static constraints = { 
+      } 
+    }
+
 RESTful Resource config for each Domain class that responds restfully is published at: `/config`
 Viewing that URL you should see JSON similar to the below returned:
 ``` JSON
