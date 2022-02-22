@@ -32,8 +32,8 @@ Examples
 | Wildcard match | filters=title%3d%3d"%QuotedString%" | |
 | Text match on title in search input box | term=wibble&match=title | |
 | Match on ID | filters=id%3d%3d1234 | | 
-| Title = brain and author = beer (v1) | filters=title%3dbrain&filters=title.author.name%3dbeer| multiple filter clauses|
-| Title = brain and author = beer (v2) | filters=title%3dbrain &amp;&amp; title.author.name%3dbeer| Use && as a logical connector|
-| text search title, filter type | match=title&term=brain&filters=title.type%3d%3dbook | |
+| Title = brain and author = beer (v1) | filters=title%3dbrain&filters=title.author.name%3dbeer| multiple filter clauses, use . operator to navigate access path from root object to field in related domain class |
+| Title = brain and author = beer (v2) | filters=title%3dbrain &amp;&amp; title.author.name%3d%3dbeer| Use && as a logical connector - direct access to match point.|
+| Title = brain and author = beer (v3) | match=title&term=brain&filters=title.author.name%3d%3dbeer | This is what a standard FOLIO UI would send when filling out the input text field and setting the field combo to title then adding an author filter |
 
 
