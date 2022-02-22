@@ -1,6 +1,7 @@
 In order to quickly expose a domain class in a way that follows some of the idiomatic conventions of the FOLIO project, resource based controllers which extend com.k_int.web.toolkit.rest.RestfulController or TenantAwareRestfulController in the same package, will automatically receive an index method which supports the out of the box behavior of a standard FOLIO 3-column layout search pane.
 
 The parameters are
+| Parameter | description| 
 |--|--|
 | offset | Search result offset |
 | perPage | how many items to return per paginated page |
@@ -16,14 +17,16 @@ The parameters are
 
 Query is implemented in com.k_int.web.toolkit.SimpleLookupService and is structured as
 
-query ::= <clause> [ <booleanOp> <query> ]
-clause ::= <term> <op> <value>
-booleanOp ::= && | || 
-op ::= = | == | =!= | != | < | > | <= | >= !~ | =~ | =i=
-term :: domain-model-property[.term]
+    query ::= <clause> [ <booleanOp> <query> ]
+    clause ::= <term> <op> <value>
+    booleanOp ::= && | || 
+    op ::= = | == | =!= | != | < | > | <= | >= !~ | =~ | =i=
+    term :: domain-model-property[.term]
 
 Examples
 
+| description | filter string |
+|--|--|
 | Exact match on title | title=="Quoted String" |
 | Exact match on author of title | title.author.name="Some title" |
 | Wildcard match | title=="%QuotedString%"
