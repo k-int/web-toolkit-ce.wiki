@@ -3,15 +3,15 @@ In order to quickly expose a domain class in a way that follows some of the idio
 The parameters are
 | Parameter | description| 
 |--|--|
-| offset | Search result offset |
-| perPage | how many items to return per paginated page |
-| page | if supplied explicit page number, if not calculated from offset and perPage |
-| filters | *Repeatable* Additional filters applied by the query builder |
-| term | The primary search string - corresponding to the text input control in the search pane |
-| match | what field to use for the primary search string |
-| sort | what field to sort on and direction |
-| stats | Set to true to return hit counts and additional statistics ||--|--|
-|--|--|
+| offset (optional) | Search result offset |
+| perPage (optional) | how many items to return per paginated page |
+| page (optional) | if supplied explicit page number, if not calculated from offset and perPage |
+| filters (optional) | *Repeatable* Additional filters applied by the query builder |
+| term (optional) | The primary search string - corresponding to the text input control in the search pane. Searches can be executed using filters only |
+| match (optional) | what field to use for the primary search string |
+| sort (optional) | what field to sort on and direction |
+| stats (optional) | Set to true to return hit counts and additional statistics ||--|--|
+
 
 "filters" syntax - the filters field provides a limited query language to build arbitrary expressions. N.B. this is provided as a convenience and is not intended to replace a full query implementation. Devs should also be cognizant of the tradeoffs of using fielded search APIs vs general query languages.
 
@@ -27,6 +27,6 @@ Examples
 
 | description | filter string |
 |--|--|
-| Exact match on title | title=="Quoted String" |
-| Exact match on author of title | title.author.name="Some title" |
-| Wildcard match | title=="%QuotedString%"
+| Exact match on title | filters=title%3d%3d"Quoted String" |
+| Exact match on author of title | filters%3d%3dtitle.author.name="Some title" |
+| Wildcard match | filters=title%3d%3d"%QuotedString%"
