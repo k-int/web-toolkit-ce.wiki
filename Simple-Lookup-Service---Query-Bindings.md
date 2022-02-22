@@ -28,8 +28,12 @@ Examples
 | description | filter string | Notes |
 |--|--|--|
 | Exact match on title | filters=title%3d%3d"Quoted String" | Note = No use of term of match - just use filters for an exact match |
-| Exact match on author of title | filters%3d%3dtitle.author.name="Some title" | |
+| Exact match on author of title | filters=title.author.name%3d%3d"Some title" | |
 | Wildcard match | filters=title%3d%3d"%QuotedString%" | |
 | Text match on title in search input box | term=wibble&match=title | |
 | Match on ID | filters=id%3d%3d1234 | | 
+| Title = brain and author = beer (v1) | filters=title%3dbrain&filters=title.author.name%3dbeer| multiple filter clauses|
+| Title = brain and author = beer (v2) | filters=title%3dbrain &amp;&amp; title.author.name%3dbeer| Use && as a logical connector|
+| text search title, filter type | match=title&term=brain&filters=title.type%3d%3dbook | |
+
 
