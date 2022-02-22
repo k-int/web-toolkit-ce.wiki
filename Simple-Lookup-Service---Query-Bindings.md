@@ -15,9 +15,9 @@ The parameters are
 
 "filters" syntax - the filters field provides a limited query language to build arbitrary expressions. N.B. this is provided as a convenience and is not intended to replace a full query implementation. Devs should also be cognizant of the tradeoffs of using fielded search APIs vs general query languages.
 
-Query is implemented in com.k_int.web.toolkit.SimpleLookupService and is structured as
+Query is implemented in com.k_int.web.toolkit.SimpleLookupService. Filters can be repeated, multiple filters are ANDed together and each filter is structured as
 
-    query ::= <clause> [ <booleanOp> <query> ]
+    filters ::= <clause> [ <booleanOp> <query> ]
     clause ::= <term> <op> <value>
     booleanOp ::= && | || 
     op ::= = | == | =!= | != | < | > | <= | >= !~ | =~ | =i=
@@ -25,8 +25,11 @@ Query is implemented in com.k_int.web.toolkit.SimpleLookupService and is structu
 
 Examples
 
-| description | filter string |
-|--|--|
-| Exact match on title | filters=title%3d%3d"Quoted String" |
-| Exact match on author of title | filters%3d%3dtitle.author.name="Some title" |
-| Wildcard match | filters=title%3d%3d"%QuotedString%"
+| description | filter string | Notes |
+|--|--|--|
+| Exact match on title | filters=title%3d%3d"Quoted String" | Note = No use of term of match - just use filters for an exact match |
+| Exact match on author of title | filters%3d%3dtitle.author.name="Some title" | |
+| Wildcard match | filters=title%3d%3d"%QuotedString%" | |
+| Text match on title in search input box | term=wibble&match=title | |
+| Match on ID | filters=id%3d%3d1234 | | 
+
