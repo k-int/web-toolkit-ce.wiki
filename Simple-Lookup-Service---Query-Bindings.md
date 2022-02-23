@@ -32,6 +32,9 @@ The web toolkit supports a few basic operators for filters.
 | != | Exact non-match | `?filters=agreementName!=Test` will match Agreements "Test 2" and "Wibble" |
 | =~ | Contains match | `?filters=agreementName=~Test` will match Agreements "Test" and "Test 2" |
 | !~ | Does not contain match | `?filters=agreementName!~Test` will match Agreement "Wibble" |
+| >/>= | Greater than/greater than or equal to match | `?filters=startDate>2020-01-01` will match Agreements beginning after 1st Jan 2020 |
+| </<= | Less than than/less than or equal to match | `?filters=startDate<2020-01-01` will match Agreements beginning before 1st Jan 2020 |
+
 | isNull | Is null match | `?filters=description%20isNull` will match agreements where description is null |
 | isNotNull | Is not null match | `?filters=description%20isNotNull` will match agreements where description is not null |
 | isSet | Is set match | `?filters=description%20isSet` will match agreements where description is set |
