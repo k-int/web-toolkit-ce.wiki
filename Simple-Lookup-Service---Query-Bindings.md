@@ -23,6 +23,24 @@ Query is implemented in com.k_int.web.toolkit.SimpleLookupService. Filters can b
     op ::= = | == | =!= | != | < | > | <= | >= !~ | =~ | =i=
     term :: domain-model-property[.term]
 
+Operators
+
+The web toolkit supports a few basic operators for filters.
+| operator | description | example
+| -- | --| -- |
+| == | Exact match | `?filters=agreementName==Test` will match Agreements named "Test" but not "Test 2" or "Wibble" |
+| != | Exact non-match | `?filters=agreementName!=Test` will match Agreements "Test 2" and "Wibble" |
+| =~ | Contains match | `?filters=agreementName=~Test` will match Agreements "Test" and "Test 2" |
+| !~ | Does not contain match | `?filters=agreementName!~Test` will match Agreement "Wibble" |
+| isNull | Is null match | `?filters=description%20isNull` will match agreements where description is null |
+| isNotNull | Is not null match | `?filters=description%20isNotNull` will match agreements where description is not null |
+| isSet | Is set match | `?filters=description%20isSet` will match agreements where description is set |
+| isNotSet | Is not set match | `?filters=description%20isNotSet` will match agreements where description is not set |
+| isEmpty | Is empty match | `?filters=alternateNames%20isEmpty` will match agreements with no alternate names |
+| isNotEmpty | Is not empty match | `?filters=alternateNames%20isNotEmpty` will match agreements with alternate names |
+
+
+
 Examples
 
 | description | filter string | Notes |
