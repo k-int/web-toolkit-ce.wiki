@@ -23,17 +23,22 @@ Query is implemented in com.k_int.web.toolkit.SimpleLookupService. Filters can b
     op ::= = | == | =!= | != | < | > | <= | >= !~ | =~ | =i=
     term :: domain-model-property[.term]
 
-Operators
+## Operators
 
 The web toolkit supports a few basic operators for filters.
 | operator | description | example
 | -- | --| -- |
-| == | Exact match | `?filters=agreementName==Test` will match Agreements named "Test" but not "Test 2" or "Wibble" |
-| != | Exact non-match | `?filters=agreementName!=Test` will match Agreements "Test 2" and "Wibble" |
-| =~ | Contains match | `?filters=agreementName=~Test` will match Agreements "Test" and "Test 2" |
-| !~ | Does not contain match | `?filters=agreementName!~Test` will match Agreement "Wibble" |
-| > / >= | Greater than/greater than or equal to match | `?filters=startDate>2020-01-01` will match Agreements beginning after 1st Jan 2020 |
-| < / <= | Less than than/less than or equal to match | `?filters=startDate<2020-01-01` will match Agreements beginning before 1st Jan 2020 |
+| == | Exactly equal | `?filters=agreementName==Test` will match Agreements named "Test" but not "test" or "Wibble" |
+| =  | Alias for `==` ||
+| != | Not equal | `?filters=agreementName!=Test` will match Agreements "Test 2" and "Wibble" |
+| <> | Alias for `!=` ||
+| =i= | Case insensitively equal | `?filters=agreementName==Test` will match Agreements named "Test" and "test" but not "Test 2" |
+| =~ | Contains | `?filters=agreementName=~Test` will match Agreements "Test" and "Test 2" |
+| !~ | Does not contain | `?filters=agreementName!~Test` will match Agreement "Wibble" |
+| > | Greater than | `?filters=startDate%3E2020-02-02` will match agreements where startDate is after February 2nd 2020 |
+| < | Less than | `?filters=startDate%3C2020-02-02` will match agreements where startDate is before February 2nd 2020 |
+| >= | Greater or equal | `?filters=startDate%3E%3D2020-02-02` will match agreements where startDate is on or after February 2nd 2020 |
+| <= | Less or equal | `?filters=startDate%3C%3D2020-02-02` will match agreements where startDate is on or before February 2nd 2020 |
 | isNull | Is null match | `?filters=description%20isNull` will match agreements where description is null |
 | isNotNull | Is not null match | `?filters=description%20isNotNull` will match agreements where description is not null |
 | isSet | Is set match | `?filters=description%20isSet` will match agreements where description is set |
@@ -41,9 +46,17 @@ The web toolkit supports a few basic operators for filters.
 | isEmpty | Is empty match | `?filters=alternateNames%20isEmpty` will match agreements with no alternate names |
 | isNotEmpty | Is not empty match | `?filters=alternateNames%20isNotEmpty` will match agreements with alternate names |
 
+## Special Range Patterns
 
+| pattern | description | example
+| -- | --| -- |
+| x<{var}<y | Between exclusively | `?filters=16%3Cage%3C21` will match where age is greater than 16 but less than 21 (for integers this would be 17-20)
+| x<={var}<=y | Between inclusively | `?filters=16%3C%3Dage%3C%3D21` will match where age is greater or equal to 16 and less or equal to 21 (for integers this would be 16-21)
 
-Examples
+_**Note**_: You can mix the above operators to filter values with a mixture of inclusiveness.
+i.e. `2020-02-01<=createdDate<2020-03-01` would get you things created in February 2020
+
+## Examples
 
 | description | filter string | Notes |
 |--|--|--|
